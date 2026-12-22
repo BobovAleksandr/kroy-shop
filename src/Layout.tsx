@@ -85,6 +85,7 @@ function Footer() {
         </div>
       </div>
       <div className="foot-bottom"><span className="pays"><i>МИР</i><i>VISA</i><i>MC</i><i>СБП</i></span><span>© {new Date().getFullYear()} {BRAND.name}. Все права защищены</span><span className="pays-spacer" /></div>
+      <p className="demo">Демонстрационный магазин, проект для портфолио. Заказы не доставляются, деньги не списываются.</p>
     </div></footer>
   );
 }

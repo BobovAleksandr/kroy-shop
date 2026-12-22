@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Camera } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Camera, Shirt } from 'lucide-react';
 import { catUrl, img, imgSm, plural, PRODUCTS, TESTIMONIALS } from '../data';
 import { Features, ProductCard, Stars } from '../ui';
 
@@ -31,17 +31,18 @@ function Countdown() {
 export const Home = () => <>
   <section className="hero">
     <span className="ghost" aria-hidden="true">БЕСТСЕЛЛЕР</span>
-    <div className="hero-text"><p>Стильная классика</p><h1>Женская коллекция</h1><p className="sale">Скидки до 40%</p>
-      <Link className="btn dark" to={catUrl('Женщинам')}>За покупками <ArrowRight /></Link></div>
+    <div className="hero-text"><h1>Женская коллекция</h1><p className="sale">Скидки до 40%</p>
+      <div className="hero-btns"><Link className="btn dark" to={catUrl('Женщинам')}>За покупками <ArrowRight /></Link>
+        <Link className="btn line" to="/look"><Shirt /> Собери образ</Link></div></div>
     <img src={img('hero')} alt="Улыбающаяся девушка в ярко-розовом костюме" width="1584" height="1772" {...{ fetchpriority: 'high' }} />
   </section>
   <section className="wrap sect"><Slider title="Категории" className="cats">
     {CATS.map(([i, t, c]) => <Link key={i} className="cat" to={catUrl(c)}><img src={img(i)} alt="" loading="lazy" width="520" height="717" /><b>{t}</b></Link>)}
   </Slider></section>
-  <section className="wrap sect"><h2 className="mid">Хиты продаж</h2><div className="grid4">{PRODUCTS.filter((p) => p.best).slice(0, 8).map((p) => <ProductCard key={p.id} p={p} />)}</div></section>
   <section className="wrap sect look-ad"><div><h2>Собери образ</h2><p>Верх, низ, обувь и сумка на одном экране. Листайте вещи, закрепляйте удачные и смотрите цену всего образа сразу.</p>
     <Link className="btn dark" to="/look">Начать <ArrowRight /></Link></div>
     <Link className="look-ad-pics" to="/look" tabIndex={-1} aria-hidden="true">{['tweed', 'jeans-blue', 'stilettos', 'olive-bag'].map((n) => <img key={n} src={imgSm(n)} alt="" loading="lazy" width="800" height="1006" />)}</Link></section>
+  <section className="wrap sect"><h2 className="mid">Хиты продаж</h2><div className="grid4">{PRODUCTS.filter((p) => p.best).slice(0, 8).map((p) => <ProductCard key={p.id} p={p} />)}</div></section>
   <section className="wrap sect deal"><div><h2>Предложения месяца</h2><p>Собрали вещи, которые сейчас можно купить выгоднее. Цены со скидкой действуют до конца месяца.</p><Countdown />
     <Link className="btn dark" to="/catalog">Смотреть все товары <ArrowRight /></Link></div><img src={img('deal')} alt="Девушка в широкополой шляпе и чёрном пальто" loading="lazy" width="1101" height="990" /></section>
   <section className="says"><div className="wrap"><Slider title="Что говорят покупатели" className="say-list">

@@ -35,7 +35,7 @@ export function Cart() {
 }
 
 const Steps = ({ n }: { n: number }) => <ol className="steps">{([[Home, 'Адрес'], [CreditCard, 'Оплата'], [ClipboardList, 'Проверка']] as const).map(([I, t], i) => <li key={t} className={i <= n ? 'on' : ''} aria-current={i === n ? 'step' : undefined}><i><I /></i>{t}</li>)}</ol>;
-const Shell = ({ title, step, children, extra }: { title: string; step: number; children: ReactNode; extra?: ReactNode }) => <div className="wrap page"><h1>{title}</h1><div className="check-grid"><div><Steps n={step} />{children}</div><Summary>{extra}</Summary></div></div>;
+const Shell = ({ title, step, children, extra }: { title: string; step: number; children: ReactNode; extra?: ReactNode }) => <div className="wrap page"><h1>{title}</h1><div className="check-grid"><div><Steps n={step} /><p className="notice">Магазин демонстрационный: заказ не приедет, деньги не спишутся. Вводите вымышленные данные, они останутся только в вашем браузере.</p>{children}</div><Summary>{extra}</Summary></div></div>;
 
 export function AddressForm({ initial, onSave, onCancel }: { initial?: Address; onSave: (a: Address, main: boolean) => void; onCancel?: () => void }) {
   const f = (k: string, d: FormData) => String(d.get(k)).trim();
@@ -102,7 +102,7 @@ export function ReviewStep() {
   const s = useStore(), nav = useNavigate();
   const [done, setDone] = useState(false);
   const a = s.addresses.find((x) => x.id === s.addressId);
-  if (done) return <div className="wrap page"><h1>Проверка заказа</h1><Modal center title="Заказ оформлен" onClose={() => nav('/')}><span className="halo"><i><ShoppingBag /></i></span><h3>Заказ оформлен</h3><p>Спасибо за покупку! Следить за заказом можно в профиле.</p>
+  if (done) return <div className="wrap page"><h1>Проверка заказа</h1><Modal center title="Заказ оформлен" onClose={() => nav('/')}><span className="halo"><i><ShoppingBag /></i></span><h3>Заказ оформлен</h3><p>Магазин демонстрационный, поэтому деньги не списаны и посылки не будет. Посмотреть заказ можно в профиле.</p>
     <Button onClick={() => nav('/profile/orders')}>Посмотреть заказ</Button><Button variant="line" onClick={() => nav('/')}>На главную</Button></Modal></div>;
   if (!s.cart.length) return <Empty />;
   if (!a) return <Navigate to="/checkout/address" replace />;
