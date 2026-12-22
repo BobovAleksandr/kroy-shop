@@ -9,13 +9,14 @@ const html = ({ tag, attrs = {}, text }) => {
   const a = Object.entries(attrs).map(([k, v]) => ` ${k}="${esc(v)}"`).join('');
   return `<${tag}${a} data-seo>` + (tag === 'title' ? `${esc(text)}</title>` : tag === 'script' ? `${text}</script>` : '');
 };
+const base = new URL(BRAND.url).pathname.replace(/\/$/, '');
 const template = readFileSync('dist/index.html', 'utf8');
 // Шрифт нужен сразу: просим браузер загрузить его раньше стилей.
 const fonts = readdirSync('dist/assets').filter((f) => /^jost-(cyrillic|latin)-wght-normal-.*\.woff2$/.test(f))
-  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('');
+  .map((f) => `<link rel="preload" href="${base}/assets/${f}" as="font" type="font/woff2" crossorigin>`).join('');
 const write = (path, file, body) => {
   const tags = seoTags(path);
-  for (const t of tags) if (t.attrs?.property === 'og:image' && !existsSync('dist' + new URL(t.attrs.content).pathname)) {
+  for (const t of tags) if (t.attrs?.property === 'og:image' && !existsSync('dist' + new URL(t.attrs.content).pathname.slice(base.length))) {
     console.warn(`Нет картинки ${t.attrs.content}: запустите yarn og`);
     t.attrs.content = abs('/og/default.jpg');
   }
@@ -40,7 +41,7 @@ Allow: /
 
 User-agent: Yandex
 Allow: /
-Clean-param: cat&color&size&min&max&sort&q /catalog
+Clean-param: cat&color&size&min&max&sort&q ${base}/catalog
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid
 
 Sitemap: ${abs('/sitemap.xml')}

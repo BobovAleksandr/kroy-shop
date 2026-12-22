@@ -55,7 +55,7 @@ export function LookPage() {
   const sizeOf = (p: Product) => sizes[p.id] ?? usual(p, who);
   const total = items.reduce((a, x) => a + x.p.price, 0), old = items.reduce((a, x) => a + x.p.old, 0), hint = colorHint(look);
   const buy = () => { items.forEach(({ p, color }) => s.add({ id: p.id, color, size: sizeOf(p), qty: 1 })); setNote('cart'); };
-  const share = async () => { try { await navigator.clipboard.writeText(location.origin + lookUrl(who, look)); setNote('link'); } catch { setNote('nolink'); } };
+  const share = async () => { try { await navigator.clipboard.writeText(location.origin + import.meta.env.BASE_URL + lookUrl(who, look).slice(1)); setNote('link'); } catch { setNote('nolink'); } };
 
   return <>
     <div className="wrap look">

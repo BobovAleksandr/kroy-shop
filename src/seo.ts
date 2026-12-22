@@ -1,7 +1,7 @@
 /** Всё SEO в одном месте: заголовки, описания, canonical, Open Graph и разметка schema.org.
  *  Один и тот же код работает в браузере (src/Head.tsx) и при сборке готового HTML (scripts/prerender.mjs). */
 import { BRAND } from './brand';
-import { CAT_INFO, CATS, catUrl, COLORS, img, parseCatalog, photos, PER, productBySlug, productUrl, PRODUCTS, rub } from './data';
+import { CAT_INFO, CATS, catUrl, COLORS, imgPath as img, parseCatalog, photos, PER, productBySlug, productUrl, PRODUCTS, rub } from './data';
 import { POSTS } from './posts';
 import { DELIVERY, FREE_FROM as FREE } from './store';
 

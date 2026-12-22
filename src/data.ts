@@ -111,7 +111,9 @@ export const productUrl = (p: Product) => `/product/${p.id}-${slugify(p.title)}`
 export const productBySlug = (s: string) => /^\d+(-|$)/.test(s) ? byId(parseInt(s, 10)) : undefined;
 
 export const byId = (id: number) => PRODUCTS.find((p) => p.id === id);
-export const img = (n: string) => `/img/${n}.webp`;
+/** Путь от корня сайта: для абсолютных адресов в SEO. */
+export const imgPath = (n: string) => `/img/${n}.webp`;
+export const img = (n: string) => import.meta.env.BASE_URL + imgPath(n).slice(1);
 /** Имя фото товара в выбранном цвете. */
 export const photo = (p: Product, color?: string) => (color && p.photos?.[color]) || p.img;
 /** Все снимки товара в выбранном цвете, главный первым. */

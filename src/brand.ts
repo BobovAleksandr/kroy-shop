@@ -1,7 +1,7 @@
 /** Название и контакты магазина. Меняются только здесь (плюс public/favicon.svg). */
 export const BRAND = {
-  /** Адрес сайта без слеша в конце. ОБЯЗАТЕЛЬНО замените перед запуском: из него собираются canonical, sitemap и разметка. */
-  url: 'https://example.com',
+  /** Адрес сайта без слеша в конце, можно с подпапкой. Из него собираются пути к файлам, canonical, sitemap и разметка. */
+  url: 'https://bobovaleksandr.github.io/kroy-shop',
   /** Коды из Search Console и Яндекс Вебмастера (только значение content). Пустые не выводятся. */
   verifyGoogle: '',
   verifyYandex: '',
